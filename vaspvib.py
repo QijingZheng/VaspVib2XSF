@@ -71,9 +71,16 @@ def load_vibmodes_from_outcar(inf='OUTCAR', exclude_imag=False):
     for ii in range(ln-1, 0, -1):
         if '2PiTHz' in out[ii]:
             THz_index.append(ii)
+    
         if 'Eigenvectors and eigenvalues of the dynamical matrix' in out[ii]:
+    
+            if ii > 0 and 'Eigenvectors after division by SQRT(mass)' in out[ii-1]:
+                THz_index.clear()
+                continue
+    
             i_index = ii + 2
             break
+
     if i_index is None or not THz_index:
         raise ValueError(
             'No vibration eigenvectors found in {}! '
